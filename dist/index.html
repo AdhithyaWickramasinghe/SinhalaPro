@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SinhalaPro - Singlish to Sinhala Converter (සිංහල යතුරු ලියනය)</title>
+  <meta name="description" content="Singlish wallin type karahama niwaradiwa Sinhala Unicode type wena real-time converter application for Windows and Android.">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#6366f1">
+  <script type="module" crossorigin src="/assets/index-CmVN1VZV.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-D1C7vFYG.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="app-header">
+    <div class="brand-container">
+      <div class="brand-logo">සිං</div>
+      <div class="brand-title">
+        <h1>SinhalaPro</h1>
+        <p>Singlish to Sinhala Converter</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button id="btn-add-font" class="btn btn-secondary" title="Manage & Add Custom Sinhala Fonts">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 7V4h16v3M9 20h6M12 4v16"/>
+        </svg>
+        <span>Add Font</span>
+      </button>
+      <button id="btn-keymap" class="btn btn-secondary" title="Keymap Guide">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="4" width="20" height="16" rx="2"/>
+          <path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M6 12h.01M10 12h.01M14 12h.01M18 12h.01M8 16h8"/>
+        </svg>
+        <span>Keymap Guide</span>
+      </button>
+      <button id="btn-theme" class="btn-icon" title="Toggle Light/Dark Theme">
+        <svg id="theme-icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="main-container">
+
+    <!-- Quick Phrases Bar -->
+    <div class="phrases-bar" id="phrases-container">
+      <span style="font-size:0.8rem; color:var(--text-muted); padding-right:0.4rem;">Quick Phrases:</span>
+      <!-- Chips injected dynamically -->
+    </div>
+
+    <!-- Editor Grid -->
+    <div class="editor-grid">
+      <!-- Singlish Input Card -->
+      <div class="editor-card">
+        <div class="card-header">
+          <div class="card-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+              <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+            </svg>
+            <span>Singlish Input</span>
+            <span class="badge">Type English</span>
+          </div>
+          <div class="card-actions">
+            <button id="btn-sample" class="btn-icon" title="Insert Sample Text">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+              </svg>
+            </button>
+            <button id="btn-clear" class="btn-icon" title="Clear Text">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="3 6 5 6 21 6"/>
+                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <textarea id="singlish-input" class="editor-textarea" placeholder="Me thana Singlish walin type karanna... (e.g. mama gedara yanawa, subha dawasak, shri lanka)"></textarea>
+        <div class="card-footer">
+          <span id="singlish-count">0 characters | 0 words</span>
+          <span style="font-size:0.78rem; opacity:0.8;">Live Conversion Enabled</span>
+        </div>
+      </div>
+
+      <!-- Sinhala Output Card -->
+      <div class="editor-card">
+        <div class="card-header">
+          <div class="card-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M12 8v8M8 12h8"/>
+            </svg>
+            <span>Sinhala Output</span>
+            <span class="badge badge-cyan">සිංහල අකුරු</span>
+          </div>
+          <div class="card-actions">
+            <!-- Active Font Selector Dropdown -->
+            <select id="font-select" class="font-select" title="Change Sinhala Font Style">
+              <!-- Options populated dynamically -->
+            </select>
+            <button id="btn-speak" class="btn-icon" title="Read Aloud (TTS)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>
+              </svg>
+            </button>
+            <button id="btn-download" class="btn-icon" title="Export as TXT File">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+            </button>
+            <button id="btn-copy" class="btn btn-primary" title="Copy Sinhala Text">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2"/>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+              </svg>
+              <span>Copy</span>
+            </button>
+          </div>
+        </div>
+        <textarea id="sinhala-output" class="editor-textarea" readonly placeholder="මෙතන සිංහල අකුරු ස්වයංක්‍රීයව දිස්වේ..."></textarea>
+        <div class="card-footer">
+          <span id="sinhala-count">0 characters | 0 words</span>
+          <div style="display:flex; align-items:center; gap:0.4rem;">
+            <span>Font Size:</span>
+            <button id="btn-font-dec" class="btn-icon" style="width:26px; height:26px;">-</button>
+            <button id="btn-font-inc" class="btn-icon" style="width:26px; height:26px;">+</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Keymap Strip -->
+    <div class="keymap-strip">
+      <div class="strip-header">
+        <div class="strip-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="16" x2="12" y2="12"/>
+            <line x1="12" y1="8" x2="12.01" y2="8"/>
+          </svg>
+          <span>Key Shortcuts Reference (ඉක්මන් යතුරු)</span>
+        </div>
+      </div>
+      <div class="strip-items">
+        <div class="key-badge"><span class="key-code">mama</span> <span class="key-char">මම</span></div>
+        <div class="key-badge"><span class="key-code">gedara</span> <span class="key-char">ගෙදර</span></div>
+        <div class="key-badge"><span class="key-code">shri</span> <span class="key-char">ශ්‍රී</span></div>
+        <div class="key-badge"><span class="key-code">lanka</span> <span class="key-char">ලංකා</span></div>
+        <div class="key-badge"><span class="key-code">nJ</span> <span class="key-char">ඥ</span></div>
+        <div class="key-badge"><span class="key-code">nd</span> <span class="key-char">ඳ</span></div>
+        <div class="key-badge"><span class="key-code">mb</span> <span class="key-char">ඹ</span></div>
+        <div class="key-badge"><span class="key-code">th</span> <span class="key-char">ත</span></div>
+        <div class="key-badge"><span class="key-code">Th</span> <span class="key-char">ඨ</span></div>
+        <div class="key-badge"><span class="key-code">kr</span> <span class="key-char">ක්‍ර</span></div>
+        <div class="key-badge"><span class="key-code">aee</span> <span class="key-char">ඈ</span></div>
+      </div>
+    </div>
+
+    <!-- History Log -->
+    <div class="history-section">
+      <div class="section-header">
+        <h3 style="font-size:1.05rem; font-weight:600; display:flex; align-items:center; gap:0.5rem;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <polyline points="12 6 12 12 16 14"/>
+          </svg>
+          <span>Typing History (පසුගිය සටහන්)</span>
+        </h3>
+        <button id="btn-clear-history" class="btn-icon" title="Clear History">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="3 6 5 6 21 6"/>
+            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/>
+          </svg>
+        </button>
+      </div>
+      <div id="history-container" class="history-list">
+        <div style="padding:1rem; text-align:center; color:var(--text-muted); font-size:0.88rem;">No saved history yet. Type above to auto-save recent phrases.</div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Keymap Modal -->
+  <div id="keymap-modal" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 style="font-size:1.1rem; font-weight:700; display:flex; align-items:center; gap:0.5rem;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="4" width="20" height="16" rx="2"/>
+            <path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01"/>
+          </svg>
+          <span>Singlish Keyboard Mapping Table</span>
+        </h3>
+        <button id="btn-close-modal" class="btn-icon">&times;</button>
+      </div>
+      <div class="modal-tabs">
+        <button class="tab-btn active" data-tab="vowels">Vowels (ස්වර)</button>
+        <button class="tab-btn" data-tab="consonants">Consonants (ව්‍යංජන)</button>
+        <button class="tab-btn" data-tab="pili">Modifiers (පිළි)</button>
+        <button class="tab-btn" data-tab="special">Special (විශේෂ)</button>
+      </div>
+      <div class="modal-body">
+        <div id="tab-content" class="keymap-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Font Manager Modal -->
+  <div id="font-modal" class="modal-overlay">
+    <div class="modal-card" style="max-width:600px;">
+      <div class="modal-header">
+        <h3 style="font-size:1.1rem; font-weight:700; display:flex; align-items:center; gap:0.5rem;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 7V4h16v3M9 20h6M12 4v16"/>
+          </svg>
+          <span>Manage & Add Sinhala Fonts (අකුරු විලාස එකතු කිරීම)</span>
+        </h3>
+        <button id="btn-close-font-modal" class="btn-icon">&times;</button>
+      </div>
+      <div class="modal-body">
+        <!-- Add Font Option 1: Local File Upload -->
+        <div style="background:var(--card-bg); padding:1rem; border-radius:12px; border:1px solid var(--panel-border); margin-bottom:1.5rem;">
+          <h4 style="font-size:0.95rem; font-weight:600; margin-bottom:0.6rem;">1. Upload Font File (.ttf, .otf, .woff)</h4>
+          <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:0.8rem;">ඔබගේ පරිගණකයේ හෝ දුරකථනයේ ඇති Sinhala Font ගොනුව තෝරන්න.</p>
+          <div class="font-form-group">
+            <label>Font Display Name:</label>
+            <input type="text" id="custom-font-name" class="font-input" placeholder="e.g. My Custom Sinhala Font">
+          </div>
+          <div class="font-form-group">
+            <label>Select Font File:</label>
+            <input type="file" id="custom-font-file" accept=".ttf,.otf,.woff,.woff2" class="font-input">
+          </div>
+          <button id="btn-save-font-file" class="btn btn-primary" style="width:100%;">Upload & Save Font</button>
+        </div>
+
+        <!-- Add Font Option 2: Google / Web Font URL -->
+        <div style="background:var(--card-bg); padding:1rem; border-radius:12px; border:1px solid var(--panel-border);">
+          <h4 style="font-size:0.95rem; font-weight:600; margin-bottom:0.6rem;">2. Add Web / Google Font URL</h4>
+          <p style="font-size:0.82rem; color:var(--text-muted); margin-bottom:0.8rem;">Google Fonts හෝ CSS Web Font URL එකක් ඇතුළත් කරන්න.</p>
+          <div class="font-form-group">
+            <label>Font Family Name:</label>
+            <input type="text" id="web-font-name" class="font-input" placeholder="e.g. Yativa">
+          </div>
+          <div class="font-form-group">
+            <label>CSS URL:</label>
+            <input type="text" id="web-font-url" class="font-input" placeholder="e.g. https://fonts.googleapis.com/css2?family=Yativa">
+          </div>
+          <button id="btn-save-web-font" class="btn btn-secondary" style="width:100%;">Add Web Font</button>
+        </div>
+
+        <!-- Saved Custom Fonts List -->
+        <div style="margin-top:1.5rem;">
+          <h4 style="font-size:0.95rem; font-weight:600; margin-bottom:0.6rem;">Your Added Custom Fonts:</h4>
+          <div id="custom-fonts-container" class="custom-fonts-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification System -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <footer class="app-footer">
+    <p>SinhalaPro &copy; 2026. Built with Vite & Electron. Cross-Platform App for Windows Desktop & Android.</p>
+  </footer>
+
+</body>
+</html>
